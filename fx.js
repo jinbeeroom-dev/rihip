@@ -1,5 +1,5 @@
 (() => {
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = false; // OS設定に関わらず常にアニメーション
 const count = document.getElementById('count');
 const source = document.getElementById('footCount');
 const read = () => Number(source.textContent.replace(/,/g, '')) || 0;
