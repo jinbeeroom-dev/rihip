@@ -6,6 +6,7 @@
     const list = (await res.json()).filter(a => a.title && a.link?.startsWith('https://')).slice(0, 5);
     if (!list.length) return;
 
+
     const card = (a, copy) => {
       const el = document.createElement('a');
       el.className = 'news';
@@ -35,3 +36,7 @@
     console.warn('articles.json を読み込めません:', e);
   }
 })();
+
+
+// 開いたままのページも30分ごとに最新記事へ自動更新
+setInterval(() => location.reload(), 30 * 60 * 1000);
