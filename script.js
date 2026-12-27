@@ -1,7 +1,9 @@
 const KEY = 'rihip-followers';
 
+
 const valid = d => d && Number.isInteger(d.followers) && d.followers >= 0
   && !Number.isNaN(Date.parse(d.updated_at));
+
 
 function ago(iso) {
   const min = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000));
@@ -10,12 +12,14 @@ function ago(iso) {
   return `${Math.floor(min / 1440)}日前に更新`;
 }
 
+
 function render(d) {
   const n = d.followers.toLocaleString('ja-JP');
   document.getElementById('count').textContent = n;
   document.getElementById('footCount').textContent = n;
-  document.getElementById('updated').textContent = ago(d.updated_at);
+  document.getElementById('updated').textContent = ago(d.checked_at || d.updated_at);
 }
+
 
 async function load() {
   try { // 直前の正常値を先に表示
@@ -27,13 +31,14 @@ async function load() {
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     if (!valid(data)) throw new Error('形式不正');
-    render(data);
+    data.checked_at = new Date().toISOString(); render(data);
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
   } catch (e) {
     console.warn('followers.json を取得できません:', e);
   }
 }
 load();
+
 
 const targets = document.querySelectorAll('.reveal, .pop');
 if ('IntersectionObserver' in window) {
@@ -44,3 +49,4 @@ if ('IntersectionObserver' in window) {
 } else {
   targets.forEach(el => el.classList.add('show'));
 }
+
