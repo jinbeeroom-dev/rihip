@@ -7,7 +7,7 @@ const read = () => Number(source.textContent.replace(/,/g, '')) || 0;
 // 数字のカウントアップ（script.js の更新を検知）
 let shown = 0, raf, seen = false;
 function countTo(target) {
-  if (!seen && !still) { count.textContent = '0'; return; }
+  if (!seen && !still) { count.textContent = target.toLocaleString('ja-JP'); return; }
   cancelAnimationFrame(raf);
   if (still) { count.textContent = target.toLocaleString('ja-JP'); return; }
   const from = shown, start = performance.now();
